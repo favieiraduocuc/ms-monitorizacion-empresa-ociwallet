@@ -1,0 +1,9 @@
+/target
+/.idea
+/*.iml
+/wallet/*.p12
+/wallet/*.sso
+/wallet/*.jks
+/wallet/*.pem
+/wallet/ojdbc.properties
+/wallet/README

@@ -1,0 +1,53 @@
+server:
+  port: ${SERVER_PORT:8083}
+
+spring:
+  application:
+    name: ms-monitorizacion
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+
+  datasource:
+    url: ${DB_URL:jdbc:oracle:thin:@//oracle-free:1521/FREEPDB1}
+    username: ${DB_USER:system}
+    password: ${DB_PASS:Oracle12345*}
+    driver-class-name: oracle.jdbc.OracleDriver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.OracleDialect
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka-1:9092,kafka-2:9092,kafka-3:9092}
+
+    consumer:
+      group-id: ${KAFKA_GROUP_ID:empresa-monitorizacion}
+      auto-offset-reset: ${KAFKA_AUTO_OFFSET_RESET:earliest}
+
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+      properties:
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.json.trusted.packages: "*"
+
+empresa:
+  kafka:
+    topic:
+      ubicaciones: ${KAFKA_TOPIC_UBICACIONES:ubicaciones_vehiculos}
+      horarios: ${KAFKA_TOPIC_HORARIOS:horarios}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+  endpoint:
+    health:
+      show-details: always

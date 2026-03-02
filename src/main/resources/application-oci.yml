@@ -1,0 +1,26 @@
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ${KAFKA_GROUP_ID:empresa-monitorizacion}
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      auto-offset-reset: earliest
+      properties:
+        spring.json.trusted.packages: "*"
+
+  datasource:
+    # Servicio por defecto: e3b36pp7kcyu525d_high (puedes cambiar a _medium/_low/_tp/_tpurgent)
+    url: ${DB_URL:jdbc:oracle:thin:@e3b36pp7kcyu525d_high?TNS_ADMIN=/app/wallet}
+    username: ${DB_USER:ADMIN}
+    password: ${DB_PASSWORD:CHANGEME}
+    driver-class-name: oracle.jdbc.OracleDriver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.OracleDialect
